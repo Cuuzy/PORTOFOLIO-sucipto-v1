@@ -55,7 +55,7 @@ export default function SEOHead({
     setMetaTag('og:url', url || window.location.href, true);
     setMetaTag('og:image', image, true);
     setMetaTag('og:image:alt', title, true);
-    setMetaTag('og:site_name', 'Ito Setia Bhakti Portfolio', true);
+    setMetaTag('og:site_name', 'SUCIPTO Portfolio', true);
     setMetaTag('og:locale', 'id_ID', true);
 
     // Twitter Card meta tags
