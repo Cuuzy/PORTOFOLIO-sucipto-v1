@@ -120,7 +120,7 @@ export default function BlogPostPage() {
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900">
       {post && (
         <SEOHead 
-          title={`${post.title} - Ito Setia Bhakti Blog`}
+          title={`${post.title} - SUCIPTO Blog`}
           description={post.excerpt || post.content.substring(0, 160) + '...'}
           keywords={`${post.tags.join(', ')}, ${post.category}, blog, article`}
           image={post.featured_image}
