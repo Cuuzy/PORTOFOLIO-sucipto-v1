@@ -19,7 +19,7 @@ export default function SEOHead({
   image = '/api/profile/photo',
   url = '',
   type = 'website',
-  author = 'Ito Setia Bhakti',
+  author = 'SUCIPTO',
   publishedTime,
   modifiedTime
 }: SEOHeadProps) {
