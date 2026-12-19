@@ -67,7 +67,7 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900">
       <SEOHead 
-        title="Blog & Articles - Ito Setia Bhakti"
+        title="Blog & Articles - SUCIPTO"
         description="Read insights about HR, management, technology, and professional development. Expert articles on talent management, organizational development, and career growth."
         keywords="HR blog, talent management articles, organizational development, career advice, professional development, human resources insights"
         type="website"
