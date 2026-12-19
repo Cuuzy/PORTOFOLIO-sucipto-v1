@@ -185,7 +185,7 @@ export default function ProfilePage() {
       <SEOHead 
         title="SUCIPTO - HR Professional & Technology Enthusiast"
         description="Experienced HR professional with expertise in talent management, organizational development, and HR technology. View my portfolio, projects, and professional experience."
-        keywords="Ito Setia Bhakti, HR professional, talent management, organizational development, human resources, Indonesia, recruitment, training, employee development, portfolio"
+        keywords="SUCIPTO, HR professional, talent management, organizational development, human resources, Indonesia, recruitment, training, employee development, portfolio"
         type="profile"
       />
       {/* Navigation Header */}
