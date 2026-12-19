@@ -125,7 +125,7 @@ export default function BlogPostPage() {
           keywords={`${post.tags.join(', ')}, ${post.category}, blog, article`}
           image={post.featured_image}
           type="article"
-          author="Ito Setia Bhakti"
+          author="SUCIPTO"
           publishedTime={new Date(post.published_at || post.created_at).toISOString()}
           modifiedTime={new Date(post.updated_at).toISOString()}
         />
