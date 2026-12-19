@@ -13,7 +13,7 @@ interface SEOHeadProps {
 }
 
 export default function SEOHead({
-  title = 'Ito Setia Bhakti - HR Professional & Technology Enthusiast',
+  title = 'SUCIPTO - HR Professional & Technology Enthusiast',
   description = 'Experienced HR professional with expertise in talent management, organizational development, and HR technology. Passionate about creating efficient HR systems and developing people.',
   keywords = 'HR professional, talent management, organizational development, human resources, Indonesia, recruitment, training, employee development',
   image = '/api/profile/photo',
