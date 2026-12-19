@@ -183,7 +183,7 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background text-foreground">
       <SEOHead 
-        title="Ito Setia Bhakti - HR Professional & Technology Enthusiast"
+        title="SUCIPTO - HR Professional & Technology Enthusiast"
         description="Experienced HR professional with expertise in talent management, organizational development, and HR technology. View my portfolio, projects, and professional experience."
         keywords="Ito Setia Bhakti, HR professional, talent management, organizational development, human resources, Indonesia, recruitment, training, employee development, portfolio"
         type="profile"
