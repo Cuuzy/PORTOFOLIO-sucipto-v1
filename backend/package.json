@@ -8,8 +8,7 @@
     "test": "vitest"
   },
   "dependencies": {
-    "encore.dev": "^1.57.11",
-    "sanitize-html": "^2.18.1"
+    "encore.dev": "^1.57.11"
   },
   "devDependencies": {
     "typescript": "^5.8.3",

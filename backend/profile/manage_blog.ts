@@ -1,42 +1,68 @@
 import { api, APIError } from "encore.dev/api";
-import sanitizeHtml from "sanitize-html";
 import { profileDB } from "./db";
 import { findOrThrow, rawQueryAll, rawQueryRow, type Primitive } from "./db_helpers";
 
-const sanitizeOptions: sanitizeHtml.IOptions = {
-  allowedTags: [
-    "h1", "h2", "h3", "h4", "h5", "h6",
-    "p", "br", "hr",
-    "ul", "ol", "li",
-    "blockquote", "pre", "code",
-    "strong", "em", "b", "i", "u", "s", "del", "ins",
-    "a", "img",
-    "table", "thead", "tbody", "tr", "th", "td",
-    "div", "span",
-    "figure", "figcaption",
-  ],
-  allowedAttributes: {
-    "a": ["href", "title", "target", "rel"],
-    "img": ["src", "alt", "title", "width", "height", "loading"],
-    "*": ["class", "id"],
-    "td": ["colspan", "rowspan"],
-    "th": ["colspan", "rowspan"],
-  },
-  allowedSchemes: ["http", "https", "mailto"],
-  transformTags: {
-    "a": (tagName, attribs) => ({
-      tagName,
-      attribs: {
-        ...attribs,
-        rel: "noopener noreferrer",
-        ...(attribs.target === "_blank" ? { target: "_blank" } : {}),
-      },
-    }),
-  },
+const ALLOWED_TAGS = new Set([
+  "h1", "h2", "h3", "h4", "h5", "h6",
+  "p", "br", "hr",
+  "ul", "ol", "li",
+  "blockquote", "pre", "code",
+  "strong", "em", "b", "i", "u", "s", "del", "ins",
+  "a", "img",
+  "table", "thead", "tbody", "tr", "th", "td",
+  "div", "span",
+  "figure", "figcaption",
+]);
+
+const ALLOWED_ATTRS: Record<string, Set<string>> = {
+  "a": new Set(["href", "title", "target", "rel"]),
+  "img": new Set(["src", "alt", "title", "width", "height", "loading"]),
+  "td": new Set(["class", "id", "colspan", "rowspan"]),
+  "th": new Set(["class", "id", "colspan", "rowspan"]),
 };
 
+const GLOBAL_ATTRS = new Set(["class", "id"]);
+const ALLOWED_SCHEMES = new Set(["http", "https", "mailto"]);
+
+function isAllowedUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return ALLOWED_SCHEMES.has(parsed.protocol.replace(":", ""));
+  } catch {
+    return url.startsWith("/") || url.startsWith("#") || url.startsWith(".");
+  }
+}
+
 function sanitizeContent(content: string): string {
-  return sanitizeHtml(content, sanitizeOptions);
+  return content.replace(/<(\/?)(\w+)([^>]*)>/g, (match, slash, tag, attrs) => {
+    const lowerTag = tag.toLowerCase();
+    if (!ALLOWED_TAGS.has(lowerTag)) {
+      return "";
+    }
+    if (slash) {
+      return `</${lowerTag}>`;
+    }
+    const allowedAttrs = ALLOWED_ATTRS[lowerTag] || GLOBAL_ATTRS;
+    const mergedAttrs = lowerTag in ALLOWED_ATTRS
+      ? new Set([...GLOBAL_ATTRS, ...allowedAttrs])
+      : GLOBAL_ATTRS;
+
+    const cleanAttrs = attrs.replace(/(\w[\w-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|(\S+))/g,
+      (_: string, name: string, dq: string, sq: string, nq: string) => {
+        const lowerName = name.toLowerCase();
+        const value = dq ?? sq ?? nq ?? "";
+        if (!mergedAttrs.has(lowerName)) return "";
+        if ((lowerName === "href" || lowerName === "src") && !isAllowedUrl(value)) return "";
+        if (lowerTag === "a") {
+          return ` ${lowerName}="${value.replace(/"/g, "&quot;")}"`;
+        }
+        return ` ${lowerName}="${value.replace(/"/g, "&quot;")}"`;
+      }
+    );
+
+    const relAttr = lowerTag === "a" ? ` rel="noopener noreferrer"` : "";
+    return `<${lowerTag}${cleanAttrs}${relAttr}>`;
+  });
 }
 
 export interface BlogPost {
